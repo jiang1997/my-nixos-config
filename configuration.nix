@@ -12,6 +12,8 @@
       ./packages.nix
 
       ./modules/podman/default.nix
+
+      ./hardware/graphics.nix
     ];
 
   # Bootloader.
@@ -208,8 +210,6 @@
     # qt5.qtwayland
     # qt6.qtwayland
   ];
-
-  hardware.graphics.extraPackages = with pkgs; [ vaapiIntel intel-media-driver ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
