@@ -150,6 +150,16 @@
   security.polkit.enable = true;
   programs.sway.enable = true;
 
+  # nix-ld
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    "glibc"
+    "libstdc++"
+    "zlib"
+    "openssl"
+    "libgcc_s"
+  ];
+
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
