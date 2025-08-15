@@ -12,9 +12,9 @@
     ./home/vscode/default.nix
 
     # WM
-    inputs.niri.homeModules.niri
+    # inputs.niri.homeModules.niri
     # inputs.niri.homeModules.stylix
-    ./home/niri/default.nix
+    # ./home/niri/default.nix
     ./home/sway/default.nix
 
   ];
@@ -57,6 +57,13 @@
   #   XMODIFIERS = "@im=fcitx";
   #   SDL_IM_MODULE = "fcitx";
   # };
+
+  home.sessionVariables = {
+    MOZ_ENABLE_WAYLAND = "1";
+    NIXOS_OZONE_WL = "1";
+    QT_QPA_PLATFORM = "wayland";
+    GDK_BACKEND = "wayland";
+  };
 
   # Packages that should be installed to the user profile.
   home.packages = with pkgs; [
