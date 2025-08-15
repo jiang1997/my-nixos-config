@@ -167,6 +167,35 @@
     util-linux
     xz
     systemd
+    glib
+    gtk3
+    cairo
+    pango
+    libGL
+    nss
+    nspr
+    libxml2
+    util-linux
+    dbus
+    atk
+    libdrm # Direct Rendering Manager (提供 libdrm.so.2)
+    mesa
+    xorg.libX11
+    xorg.libXcomposite # (提供 libXcomposite.so.1)
+    xorg.libXdamage # (提供 libXdamage.so.1)
+    xorg.libXext       # (提供 libXext.so.6)
+    xorg.libXfixes     # (提供 libXfixes.so.3)
+    xorg.libXrandr     # (提供 libXrandr.so.2)
+    xorg.libxcb
+    libxkbcommon # 键盘布局库 (提供 libxkbcommon.so.0)
+    expat # XML 解析库 (提供 libexpat.so.1)
+    alsa-lib # 音频库 (提供 libasound.so.2)
+    at-spi2-core
+    cups
+    mesa.drivers
+    libgbm
+    vulkan-tools
+    vulkan-loader
   ];
 
 
