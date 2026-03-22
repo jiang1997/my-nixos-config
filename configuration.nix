@@ -48,7 +48,7 @@
   };
 
   networking.hostName = "nixos"; # Define your hostname.
-  networking.wireless.enable = false;  # Enables wireless support via wpa_supplicant.
+  # networking.wireless.enable = pkgs.lib.mkForce false;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -180,19 +180,19 @@
     atk
     libdrm # Direct Rendering Manager (提供 libdrm.so.2)
     mesa
-    xorg.libX11
-    xorg.libXcomposite # (提供 libXcomposite.so.1)
-    xorg.libXdamage # (提供 libXdamage.so.1)
-    xorg.libXext       # (提供 libXext.so.6)
-    xorg.libXfixes     # (提供 libXfixes.so.3)
-    xorg.libXrandr     # (提供 libXrandr.so.2)
-    xorg.libxcb
+    libx11
+    libxcomposite # (提供 libXcomposite.so.1)
+    libxdamage # (提供 libXdamage.so.1)
+    libxext       # (提供 libXext.so.6)
+    libxfixes     # (提供 libXfixes.so.3)
+    libxrandr     # (提供 libXrandr.so.2)
+    libxcb
     libxkbcommon # 键盘布局库 (提供 libxkbcommon.so.0)
     expat # XML 解析库 (提供 libexpat.so.1)
     alsa-lib # 音频库 (提供 libasound.so.2)
     at-spi2-core
     cups
-    mesa.drivers
+    mesa
     libgbm
     vulkan-tools
     vulkan-loader
@@ -200,7 +200,14 @@
 
 
   # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
+  services.libinput = {
+    enable = true;
+    touchpad = {
+      tapping = true;
+      tappingDragLock = true;
+      naturalScrolling = true;
+    };
+  };
 
   virtualisation = {
     docker = {

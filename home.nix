@@ -70,7 +70,7 @@
     # here is some command line tools I use frequently
     # feel free to add your own or remove some of them
 
-    neofetch
+    fastfetch
     nnn # terminal file manager
 
     # archives
@@ -145,8 +145,7 @@
 
     # Fonts
     noto-fonts
-    noto-fonts-extra
-    noto-fonts-emoji
+    noto-fonts-color-emoji
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
     cascadia-code

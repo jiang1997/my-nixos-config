@@ -1,7 +1,8 @@
 { config, pkgs, ... }:
 {
     i18n.inputMethod = {
-      enabled = "fcitx5";
+      enable = true;
+      type = "fcitx5";
 
       fcitx5 = {
         addons = with pkgs; [
@@ -9,7 +10,7 @@
 	  kdePackages.fcitx5-qt
 
           # input method
-          fcitx5-chinese-addons
+	  qt6Packages.fcitx5-chinese-addons
 
           fcitx5-rime
           rime-data
