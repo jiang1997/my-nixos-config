@@ -20,6 +20,9 @@ in {
       modifier = "Mod4"; # Super
       terminal = "alacritty"; 
 
+      fonts = {
+        size = 12.0;
+      };
       # avoid multiple bars
       bars = [];
 
@@ -36,8 +39,7 @@ in {
       # override partial keybind settings
       keybindings = lib.mkOptionDefault {
         "${mod}+d" = "exec --no-startup-id wofi --show drun,run";
-        # "${mod}+Ctrl+l" = "exec ${pkgs.swaylock-fancy}/bin/swaylock-fancy";
-        "${mod}+Ctrl+l" = "exec ${pkgs.swaylock}/bin/swaylock -fF";
+        "${mod}+Ctrl+l" = "exec ${pkgs.gtklock}/bin/gtklock";
         "${mod}+Shift+a" = "focus child";
       };
 
@@ -90,53 +92,6 @@ in {
     };
     systemd.enable = true;
     wrapperFeatures = {gtk = true;};
-  };
-
-  programs.swaylock = {
-    enable = true;
-    settings = {
-      image = "~/.wallpaper.png";
-      ignore-empty-password = true;
-
-      indicator-radius = 100;
-      indicator-thickness = 30;
-      
-      #font=FiraGO Regular
-      #font-size=11
-      
-      text-color = "00000000";
-      text-clear-color = "00000000";
-      text-caps-lock-color = "00000000";
-      text-ver-color = "0000000";
-      text-wrong-color = "00000000";
-      
-      color = "00000";
-      separator-color = "3b42520";
-      
-      # Sets the color of the key press highlight segments.
-      key-hl-color = "a3be8c";
-      # Sets the color of backspace highlight segments.
-      bs-hl-color = "ebcb8b";
-      
-      caps-lock-key-hl-color = "d08770";
-      caps-lock-bs-hl-color = "d08770";
-      
-      
-      # Sets the color of the inside of the indicator.
-      inside-color = "2e344000";
-      inside-clear-color = "ebcb8b00";
-      inside-caps-lock-color = "d0877000";
-      inside-ver-color = "a3be8c00";
-      inside-wrong-color = "bf616a00";
-      line-uses-inside = true;
-      
-      # Sets the color of the ring of the indicator when typing or idle.
-      ring-color ="3b4252";
-      ring-clear-color ="ebcb8b";
-      ring-caps-lock-color ="d08770";
-      ring-ver-color = "a3be8c";
-      ring-wrong-color = "bf616a";
-    };
   };
 
   programs.waybar = {
@@ -199,41 +154,11 @@ in {
 
   services.swayidle = {
     enable = true;
+    extraArgs = [];  # 禁用 -w 选项，避免锁屏阻塞 suspend
     timeouts = [
-      # { 
-      #   timeout = 180;
-      #   command = "'notify-send 'Locking in 5 seconds' -t 5000'";
-      # }
-
-      # {
-      #   timeout = 180;
-      #   command = "${pkgs.sway}/bin/swaymsg 'output * dpms off'";
-      #   resumeCommand = "${pkgs.sway}/bin/swaymsg 'output * dpms on'";
-      # }
-      # {
-      #   timeout = 30;
-      #   command = "${pkgs.swaylock-effects}/bin/swaylock";
-      # }
-
-      # {
-      #   timeout = 60;
-      #   command = "${pkgs.swaylock-fancy}/bin/swaylock-fancy";
-      # }
-      # {
-      #   timeout = 60;
-      #   command = "${pkgs.systemd}/bin/systemctl suspend";
-      # }
-
-      { timeout = 300; command = "${pkgs.swaylock}/bin/swaylock -fF"; }
-      { timeout = 310; command = "${pkgs.systemd}/bin/systemctl suspend"; }
+      { timeout = 300; command = "${pkgs.gtklock}/bin/gtklock"; }
+      { timeout = 600; command = "${pkgs.systemd}/bin/systemctl suspend"; }
     ];
-    # events = [
-    #   {
-    #     event = "before-sleep";
-    #     # command = "${pkgs.swaylock-effects}/bin/swaylock -f -c 000000";
-    #     command = "${pkgs.swaylock-fancy}/bin/swaylock-fancy";
-    #   }
-    # ];
   };
 
   home.packages = with pkgs; [
@@ -243,5 +168,6 @@ in {
     mako # notifications
     # libnotify
     # swaybg
+    gtklock
   ];
 }

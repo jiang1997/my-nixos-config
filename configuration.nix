@@ -149,6 +149,7 @@
   # To setup sway using Home Manager
   security.polkit.enable = true;
   programs.sway.enable = true;
+  programs.gtklock.enable = true;
 
   # nix-ld
   programs.nix-ld.enable = true;
