@@ -169,6 +169,7 @@
     gopeed
 
     claude-code
+    gh
   ];
 
   # Fonts
