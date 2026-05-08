@@ -155,9 +155,12 @@ in {
   services.swayidle = {
     enable = true;
     extraArgs = [];  # 禁用 -w 选项，避免锁屏阻塞 suspend
-    timeouts = [
-      { timeout = 300; command = "${pkgs.gtklock}/bin/gtklock"; }
-      { timeout = 600; command = "${pkgs.systemd}/bin/systemctl suspend"; }
+    timeouts = let
+      # 仅在使用电池时执行（接电源时 AC/online=1 会短路掉后续命令）
+      onBattery = ''[ "$(</sys/class/power_supply/AC/online)" = "0" ]'';
+    in [
+      { timeout = 300; command = ''${onBattery} && ${pkgs.gtklock}/bin/gtklock''; }
+      { timeout = 600; command = ''${onBattery} && ${pkgs.systemd}/bin/systemctl suspend''; }
     ];
   };
 
