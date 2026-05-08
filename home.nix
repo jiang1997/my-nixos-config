@@ -180,6 +180,7 @@
     enable = true;
     userName = "jieke";
     userEmail = "jieke@live.cn";
+    extraConfig.safe.directory = "/etc/nixos";
   };
 
   # starship - an customizable prompt for any shell
